@@ -1,6 +1,6 @@
 name: Deploy
-on:
-  workflow_dispatch:
+"on":
+  workflow_dispatch: {}
 concurrency:
   group: production-deploy-caller
   cancel-in-progress: false
@@ -18,7 +18,8 @@ jobs:
   deploy:
     name: Deploy Worker
     if: ${{ github.ref == 'refs/heads/main' }}
-    needs: [security]
+    needs:
+      - security
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
@@ -33,9 +34,11 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: Require the provisioned catalog database
-        run: |
-          if [[ ! "${SUGURI_CATALOG_DATABASE_ID}" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]; then
-            echo '::error::Set the production SUGURI_CATALOG_DATABASE_ID variable after provisioning and migrating the catalog database.'
+        run: |-
+          if [[ ! "${SUGURI_CATALOG_DATABASE_ID}" =~ \
+            ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]; then
+            echo '::error::Set the production SUGURI_CATALOG_DATABASE_ID variable after' \
+              'provisioning and migrating the catalog database.'
             exit 1
           fi
           echo "::add-mask::${SUGURI_CATALOG_DATABASE_ID}"
@@ -59,10 +62,11 @@ jobs:
       - name: Refuse an outdated dispatch
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
+        run: |-
           current_sha="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')"
           if [[ "${current_sha}" != "${GITHUB_SHA}" ]]; then
-            echo '::error::Main changed after this deployment was dispatched. Dispatch a new run from current main.'
+            echo '::error::Main changed after this deployment was dispatched. Dispatch a new run' \
+              'from current main.'
             exit 1
           fi
       - name: Deploy the checked Worker
@@ -80,6 +84,8 @@ jobs:
           {
             printf '### Worker deployment\n\n'
             printf 'Commit: %s\n\n' "${GITHUB_SHA}"
-            printf 'Run: %s/%s/actions/runs/%s\n\n' "${GITHUB_SERVER_URL}" "${GITHUB_REPOSITORY}" "${GITHUB_RUN_ID}"
-            printf 'The shared action verified the uploaded Worker version at 100%% traffic. Google authorization, WebSub delivery and playlist writes require separate verification.\n'
+            printf 'Run: %s/%s/actions/runs/%s\n\n' "${GITHUB_SERVER_URL}" "${GITHUB_REPOSITORY}" \
+              "${GITHUB_RUN_ID}"
+            echo 'The shared action verified the uploaded Worker version at 100% traffic. Google' \
+              'authorization, WebSub delivery and playlist writes require separate verification.'
           } >> "${GITHUB_STEP_SUMMARY}"
