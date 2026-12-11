@@ -45,7 +45,9 @@ Dependencies use exact versions. Bun maintains `bun.lock`; aube installs it with
 integrity checks and reviewed install scripts. To change dependencies, update
 package.json and run `mise exec --no-deps -- bun install --lockfile-only`; the
 next `mise run` or `mise exec` installs the result. Commit the lockfile changes
-with the dependency update.
+with the dependency update. `bunfig.toml` makes Bun resolve only versions published
+at least a day ago (`minimumReleaseAge`), except `@risu729/tsconfigs`, which the
+shared Renovate preset updates right after a release.
 
 ## Design and research
 
