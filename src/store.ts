@@ -253,16 +253,18 @@ export async function appState(
     categories,
     rules,
     series: series.results,
-    videos: rows.slice(0, 50).map((row) => ({
-      ...metadataFromRow(row),
-      status: row.status,
-      categoryId: row.category_id,
-      manualOverride: !!row.manual_override,
-      needsClassification: !!row.needs_classification,
-      reason: row.reason,
-      lastError: row.last_error,
-      version: row.version,
-    })),
+    // metadataFromRow builds a new object for each row, so the fields join it in place.
+    videos: rows.slice(0, 50).map((row) =>
+      Object.assign(metadataFromRow(row), {
+        status: row.status,
+        categoryId: row.category_id,
+        manualOverride: !!row.manual_override,
+        needsClassification: !!row.needs_classification,
+        reason: row.reason,
+        lastError: row.last_error,
+        version: row.version,
+      }),
+    ),
     hasMore: rows.length > 50,
     nextCursor: rows.length > 50 ? offset + 50 : null,
     counts: Object.fromEntries(counts.results.map((row) => [row.status, row.n])),
