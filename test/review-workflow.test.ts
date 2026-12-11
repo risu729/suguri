@@ -92,7 +92,7 @@ it("accepts exactly 50 videos and preserves manual exclusions during retry", asy
     await execute(env, alice, "videos_batch", { items: selection, action: "exclude" }),
   ).toEqual({ ok: true, updated: 50 });
   await execute(env, alice, "videos_batch", {
-    items: selection.map((item) => ({ ...item, version: 1 })),
+    items: selection.map(({ id }) => ({ id, version: 1 })),
     action: "retry",
   });
   const rows = await env.DB.prepare(

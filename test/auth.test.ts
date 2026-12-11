@@ -160,30 +160,24 @@ describe("Access identity and Google authorization", () => {
       `${env.APP_ORIGIN}/auth/callback?state=${location.searchParams.get("state")}&code=synthetic-code`,
       { headers: { Cookie: start.headers.get("Set-Cookie")!.split(";")[0]! } },
     );
-    let release: (value: Response) => void = () => undefined;
-    let signal: () => void = () => undefined;
-    const entered = new Promise<void>((resolve) => {
-      signal = resolve;
-    });
-    const held = new Promise<Response>((resolve) => {
-      release = resolve;
-    });
+    const entered = Promise.withResolvers<void>();
+    const held = Promise.withResolvers<Response>();
     const fetcher = vi
       .fn<typeof fetch>()
       .mockImplementationOnce(() => {
-        signal();
-        return held;
+        entered.resolve();
+        return held.promise;
       })
       .mockResolvedValueOnce(
         Response.json({ items: [{ id: `UC${"a".repeat(22)}`, snippet: { title: "Synthetic" } }] }),
       );
     const pending = finishOAuth(request, env, principal, fetcher);
-    await entered;
+    await entered.promise;
     await expect(execute(env, principal, "disconnect", {})).rejects.toMatchObject({
       status: 409,
       code: "busy",
     });
-    release(
+    held.resolve(
       Response.json({
         access_token: "synthetic-access",
         refresh_token: "synthetic-refresh",

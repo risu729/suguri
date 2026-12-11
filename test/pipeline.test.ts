@@ -337,15 +337,15 @@ describe("cached reclassification", () => {
   });
 });
 
-describe("durable per-user processing", () => {
-  async function addChannel(id: string, cursor: string | null = null): Promise<void> {
-    await env.DB.prepare(
-      "INSERT INTO channels(user_id,id,callback_token,hub_secret,renew_after,reconcile_cursor) VALUES(?,?,'synthetic','synthetic',?,?)",
-    )
-      .bind(user, id, Date.now() + 86400000, cursor)
-      .run();
-  }
+async function addChannel(id: string, cursor: string | null = null): Promise<void> {
+  await env.DB.prepare(
+    "INSERT INTO channels(user_id,id,callback_token,hub_secret,renew_after,reconcile_cursor) VALUES(?,?,'synthetic','synthetic',?,?)",
+  )
+    .bind(user, id, Date.now() + 86400000, cursor)
+    .run();
+}
 
+describe("durable per-user processing", () => {
   it("continues past a missing uploads playlist without reporting failed backfill as complete", async () => {
     const missing = `UC${"a".repeat(22)}`;
     await addChannel(missing);

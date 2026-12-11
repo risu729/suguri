@@ -118,7 +118,7 @@ export function parseFeed(xml: string, channelId: string): string[] {
       attrs[attr[1]] = decodeXml(attr[2] ?? attr[3] ?? "");
       remaining = remaining.slice(attr[0].length);
     }
-    const namespaces = { ...(stack.at(-1)?.namespaces ?? {}) };
+    const namespaces = { ...stack.at(-1)?.namespaces };
     for (const [key, content] of Object.entries(attrs)) {
       if (key === "xmlns") namespaces[""] = content;
       else if (key.startsWith("xmlns:")) namespaces[key.slice(6)] = content;
