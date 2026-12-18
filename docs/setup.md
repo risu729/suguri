@@ -48,7 +48,8 @@ pushes, and a weekly schedule, using extended security queries. Secret scanning
 and push protection are enabled. betterleaks secret scanning and action-security
 linting also run locally and in CI. Dependency graph, Dependabot alerts, and
 automatic security updates are enabled. Actions require full-SHA pinning at
-repository level as well as in lint. No paid security product was enabled.
+repository level, which `.github/workflows/actions.lock` satisfies; arbitre and
+gh-actions-lock check the lockfile in lint. No paid security product was enabled.
 
 Renovate appears in the repository's installed GitHub Apps. Its shared preset and
 coupled dependency groups are configured. A future update PR is still a separate
