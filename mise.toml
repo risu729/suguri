@@ -45,11 +45,6 @@ auto = true
 sources = ["package.json", "bun.lock", "aube-workspace.yaml"]
 run = "aube install --frozen-lockfile"
 
-[tasks.typecheck]
-description = "Check TypeScript without emitting files."
-depends = ["types"]
-run = "tsc"
-
 [tasks.types]
 description = "Generate binding and runtime types from native Cloudflare configuration."
 run = "cf workers types"
