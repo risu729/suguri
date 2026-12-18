@@ -66,5 +66,6 @@ those tools with its embedded aube, its default (`npm.package_manager` is `auto`
 which resolves to aube), and their generated tool graphs are committed under
 `.mise/locks/`.
 
-Linux and Windows tool versions are locked. Windows runtime execution has not
+Tool versions are locked for Linux (x64 and arm64, glibc and musl), Apple silicon
+macOS and Windows (owner decision, 2026-12-18). Windows runtime execution has not
 been tested; the verified local execution environment is WSL/Linux.
