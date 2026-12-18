@@ -89,9 +89,9 @@ say "an agent" and do not name the agent product that does a piece of work.
 
 ## Toolchain and checks
 
-- Use pinned tools through mise. Keep tasks out of package.json scripts and pin
-  GitHub Actions to complete commit SHAs. Run `mise run fix` and `mise run ci`
-  before pushing.
+- Use pinned tools through mise. Keep tasks out of package.json scripts, reference
+  GitHub Actions by release tag and lock them in `.github/workflows/actions.lock`. Run
+  `mise run fix` and `mise run ci` before pushing.
 - Bun owns `bun.lock`; aube performs frozen installs with reviewed dependency
   builds. Keep the coupled Cloudflare runtime and build dependencies together.
 - Only the mise deps provider `[deps.bun]` in `mise.toml` installs the
