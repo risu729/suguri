@@ -32,9 +32,10 @@ Install [mise](https://mise.jdx.dev/), then run:
 ```sh
 mise trust
 mise install --locked
-mise run hooks:install
 mise run dev
 ```
+
+Outside CI, `mise install` also installs the pre-commit hook (`hk install --mise`).
 
 Run `mise run fix` to format and `mise run ci` to reproduce CI. CI includes
 repository lint, generated-type checking, local Workers tests, a production

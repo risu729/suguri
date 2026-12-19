@@ -92,6 +92,10 @@ say "an agent" and do not name the agent product that does a piece of work.
 - Use pinned tools through mise. Keep tasks out of package.json scripts, reference
   GitHub Actions by release tag and lock them in `.github/workflows/actions.lock`. Run
   `mise run fix` and `mise run ci` before pushing.
+- Outside CI, `mise install` also installs the pre-commit hook: the
+  `[hooks] postinstall` in `mise.toml` runs `hk install --mise`. Commit through
+  the pre-commit hook, which runs the hk checks on the staged files before CI
+  does; do not bypass it with `git commit --no-verify` or `HK=0`.
 - Bun owns `bun.lock`; aube performs frozen installs with reviewed dependency
   builds. Keep the coupled Cloudflare runtime and build dependencies together.
 - Only the mise deps provider `[deps.bun]` in `mise.toml` installs the
