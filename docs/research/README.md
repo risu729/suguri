@@ -2,9 +2,10 @@
 
 The
 [original Japanese research](archive/youtube-subscriptions-automation-2026-11-11.ja.md)
-was imported byte-for-byte from the private Techo research record on 2026-11-11. It
-preserves the original questions, source links, comparisons, estimates, and successive
-decisions. Earlier recommendations inside this historical record are superseded by
+was imported byte-for-byte from the private Techo research record on 2026-11-11.
+It preserves the original questions, source links, comparisons, estimates, and
+successive decisions. Earlier recommendations inside this historical record are
+superseded by
 [the current architecture](../architecture.md).
 
 Source: `risu729/techo`, `ref/youtube-subscriptions-automation-2026-11-11.md`.

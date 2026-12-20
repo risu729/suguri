@@ -1,7 +1,7 @@
-savePrefix: ""
+savePrefix: ''
 allowBuilds:
   esbuild: true
   workerd: true
 paranoid: true
-advisoryBloomCheck: "on"
+advisoryBloomCheck: 'on'
 enableGlobalVirtualStore: false

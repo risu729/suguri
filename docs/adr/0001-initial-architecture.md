@@ -45,16 +45,18 @@ The owner decided, in UTC on 2026-11-11:
   only connects that account to YouTube; every UI change is also available
   through MCP using the same API, never by MCP reading the database; consider
   Workflows; make the rule-change backfill window configurable (for example one
-  week or one month); retry failed processing and playlist writes durably; support
-  Cloudflare Workers AI, OpenAI and Anthropic as optional classifiers later;
-  remove watched items automatically only if the API exposes viewing state.
+  week or one month); retry failed processing and playlist writes durably;
+  support Cloudflare Workers AI, OpenAI and Anthropic as optional classifiers
+  later; remove watched items automatically only if the API exposes viewing
+  state.
 - 15:28: serve the application at `suguri.takuk.me`.
 
 An agent decided the remaining points on the owner's request to consider them:
 
-- Workflows was evaluated and not adopted for the first implementation: a retried
-  YouTube insert is not idempotent, so the operation ledger and provider reconciliation
-  are needed either way, and a D1 queue avoids a second dispatch boundary
+- Workflows was evaluated and not adopted for the first implementation: a
+  retried YouTube insert is not idempotent, so the operation ledger and provider
+  reconciliation are needed either way, and a D1 queue avoids a second dispatch
+  boundary
   ([architecture](../architecture.md#quotas-retries-and-orchestration-choice)).
 - The YouTube Data API exposes neither watch history nor other users' saved
   playlists, so automatic watched-item removal is not implemented and series
@@ -64,8 +66,9 @@ An agent decided the remaining points on the owner's request to consider them:
 ## Consequences
 
 - Google OAuth needs the YouTube write scope and a consent-screen publishing or
-  verification mode that supports continuous use ([activation](../activation.md));
-  Access policy, not Google, decides who can use Suguri.
+  verification mode that supports continuous use
+  ([activation](../activation.md)); Access policy, not Google, decides who can
+  use Suguri.
 - Personal selection preferences are runtime data. Tests use synthetic fixtures,
   and the repository describes generalized behavior only.
 - A UI operation without its MCP tool is not done; the parity test enforces the

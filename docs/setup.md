@@ -18,8 +18,9 @@ The compatibility date is literal in `cloudflare.config.ts` so the shared
 Renovate manager can discover it. Local types are generated, not hand-written.
 The original scaffold enabled logs and sampled traces. The application disables
 automatic request observability because OAuth codes and WebSub capabilities are
-carried in URLs. Redacted operation records are stored in the application ledger;
-edge, proxy, and Access log retention must be reviewed before activation.
+carried in URLs. Redacted operation records are stored in the application
+ledger; edge, proxy, and Access log retention must be reviewed before
+activation.
 
 No mail, finance, extension, domain, credential, or resource configuration from
 the reference repositories was copied. No deployment workflow is installed.
@@ -38,9 +39,9 @@ CodeQL alerts at all severity levels. Required approval count is
 zero, matching the personal repositories; independent agent review is required
 by AGENTS.md. Auto-merge availability is a setting, not authorization to merge.
 
-The owner requested public visibility on 2026-11-11. GitHub Free supports ruleset
-enforcement for public repositories; the earlier private repository's `active`
-ruleset setting alone was not proof of enforcement. See
+The owner requested public visibility on 2026-11-11. GitHub Free supports
+ruleset enforcement for public repositories; the earlier private repository's
+`active` ruleset setting alone was not proof of enforcement. See
 [GitHub's ruleset availability](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets).
 
 CodeQL scans JavaScript/TypeScript and GitHub Actions on pull requests, main
@@ -49,11 +50,13 @@ and push protection are enabled. betterleaks secret scanning and action-security
 linting also run locally and in CI. Dependency graph, Dependabot alerts, and
 automatic security updates are enabled. Actions require full-SHA pinning at
 repository level, which `.github/workflows/actions.lock` satisfies; arbitre and
-gh-actions-lock check the lockfile in lint. No paid security product was enabled.
+gh-actions-lock check the lockfile in lint. No paid security product was
+enabled.
 
-Renovate appears in the repository's installed GitHub Apps. Its shared preset and
-coupled dependency groups are configured. A future update PR is still a separate
-operational event; configuration and installation alone do not prove its creation.
+Renovate appears in the repository's installed GitHub Apps. Its shared preset
+and coupled dependency groups are configured. A future update PR is still a
+separate operational event; configuration and installation alone do not prove
+its creation.
 
 ## Local verification
 
@@ -61,12 +64,13 @@ On 2026-11-11, `mise run fix` and `mise run ci` passed in WSL Ubuntu 26.04 with
 mise 2026.11.5. The CI task checked all linters, generated types and TypeScript,
 four local Workers tests, the production build, built-bundle smoke checks, and
 the cf prebuilt upload dry run. The research archive hash remained unchanged.
-Independent agent review found no actionable source/runtime issues and identified
-missing dependency-graph locks for npm-installed lint tools. mise now installs
-those tools with its embedded aube, its default (`npm.package_manager` is `auto`,
-which resolves to aube), and their generated tool graphs are committed under
-`.mise/locks/`.
+Independent agent review found no actionable source/runtime issues and
+identified missing dependency-graph locks for npm-installed lint tools. mise now
+installs those tools with its embedded aube, its default (`npm.package_manager`
+is `auto`, which resolves to aube), and their generated tool graphs are
+committed under `.mise/locks/`.
 
-Tool versions are locked for Linux (x64 and arm64, glibc and musl), Apple silicon
-macOS and Windows (owner decision, 2026-12-18). Windows runtime execution has not
-been tested; the verified local execution environment is WSL/Linux.
+Tool versions are locked for Linux (x64 and arm64, glibc and musl), Apple
+silicon macOS and Windows (owner decision, 2026-12-18). Windows runtime
+execution has not been tested; the verified local execution environment is
+WSL/Linux.

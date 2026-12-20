@@ -53,37 +53,40 @@ and the full CI checks, then deploys the checked Worker at 100% traffic. It uses
 the protected `production` environment's `CLOUDFLARE_API_TOKEN` secret and
 `CLOUDFLARE_ACCOUNT_ID` / `SUGURI_CATALOG_DATABASE_ID` variables. The deployment
 token must be account-owned and restricted to this Worker's script tag with
-Individual Workers Editor. Database provisioning/migrations and custom-domain/Cron
-updates use the separately authorized bootstrap procedure; the deploy action has
-`deploy-triggers: false`. Local `mise run ci` and its upload dry run do not deploy.
+Individual Workers Editor. Database provisioning/migrations and
+custom-domain/Cron updates use the separately authorized bootstrap procedure;
+the deploy action has `deploy-triggers: false`. Local `mise run ci` and its
+upload dry run do not deploy.
 
 The initial release may omit both Google client secrets until a dedicated client
-is ready. Google connection then returns `not_configured`, and processing remains
-paused with no connected accounts. Never install fake Google credentials merely
-to make a deployment check pass.
+is ready. Google connection then returns `not_configured`, and processing
+remains paused with no connected accounts. Never install fake Google credentials
+merely to make a deployment check pass.
 
 ## Google setup and user action
 
 1. In the intended Google Cloud project, enable YouTube Data API v3 and inspect
    the actual quota allocation. Cloudflare remains the program's runtime.
-2. Configure the consent screen and a Web application OAuth client. Register
-   the exact redirect URI `APP_ORIGIN/auth/callback` (replace `APP_ORIGIN` with
-   the chosen origin, not the literal text).
-   Use `/info/about` for the homepage and `/info/privacy` for the privacy policy.
-   Configure a narrowly scoped Access application for `/info/*`; these routes
-   serve static public information only. Keep all administration, API, OAuth and
-   MCP routes protected. The public homepage describes this personal installation;
-   review its disclosures before offering the service to anyone else.
+2. Configure the consent screen and a Web application OAuth client. Register the
+   exact redirect URI `APP_ORIGIN/auth/callback` (replace `APP_ORIGIN` with the
+   chosen origin, not the literal text). Use `/info/about` for the homepage and
+   `/info/privacy` for the privacy policy. Configure a narrowly scoped Access
+   application for `/info/*`; these routes serve static public information only.
+   Keep all administration, API, OAuth and MCP routes protected. The public
+   homepage describes this personal installation; review its disclosures before
+   offering the service to anyone else.
 3. Review the consent screen's publishing mode. External/Testing refresh tokens
    for these scopes can expire after seven days. Continuous use needs the
    appropriate publishing/verification setup; personal use has a documented
    verification exception, which is distinct from being a verified public app.
 4. Sign in to Suguri through Cloudflare Access. Use its Google connection action
    and personally complete Google's account/channel selection and consent.
-   Passwords, one-time codes, and consent cannot be supplied by the application or MCP.
+   Passwords, one-time codes, and consent cannot be supplied by the application
+   or MCP.
 5. Confirm that Suguri displays the intended connected channel. The requested
-   `youtube.force-ssl` scope permits more than one playlist; Suguri's code enforces
-   owned private destinations. This is not a playlist-scoped Google permission.
+   `youtube.force-ssl` scope permits more than one playlist; Suguri's code
+   enforces owned private destinations. This is not a playlist-scoped Google
+   permission.
 6. Create categories in the UI or MCP, then create/attach an owned private
    playlist for each. Configure personal channel/rule/series preferences in the
    database through those same operations. No personal defaults are committed.
@@ -101,11 +104,13 @@ while old mappings exist; a reviewed data/mapping migration is required.
 - Complete consent, check encrypted token storage without printing token values,
   and verify refresh/reconnect and disconnect behavior.
 - Synchronize a small channel set. Verify the real hub accepts the requested
-  secret and produces the expected signed Atom payload. Missing/invalid signatures
-  must fail closed. Verify a persisted challenge lease and a real new notification.
+  secret and produces the expected signed Atom payload. Missing/invalid
+  signatures must fail closed. Verify a persisted challenge lease and a real new
+  notification.
 - Verify recovery discovery against the channel's actual uploads playlist.
 - Preview explicit rules against a small recent set. Confirm thumbnails/titles/
-  channels, manual override retention, 7/30-day behavior, and series mode changes.
+  channels, manual override retention, 7/30-day behavior, and series mode
+  changes.
 - Use a newly created private test playlist and a small insertion budget. Verify
   the real added item, destination privacy/ownership, a manual category move,
   exclusion, and an externally deleted item's suppression. These writes require

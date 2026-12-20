@@ -1,5 +1,5 @@
 name: Deploy
-"on":
+'on':
   workflow_dispatch: {}
 concurrency:
   group: production-deploy-caller
@@ -13,7 +13,7 @@ jobs:
     if: ${{ github.ref == 'refs/heads/main' }}
     permissions:
       contents: read
-      security-events: write # Allow the called CodeQL workflow to publish results.
+      security-events: write  # Allow the called CodeQL workflow to publish results.
     uses: $/.github/workflows/codeql.yml
   deploy:
     name: Deploy Worker
@@ -46,7 +46,7 @@ jobs:
         uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.12.12
-          cache: "false"
+          cache: 'false'
       - name: Check repository
         run: mise run ci
         env:
@@ -75,7 +75,7 @@ jobs:
           worker: suguri
           build-mode: production
           production-strategy: versions
-          deploy-triggers: "false"
+          deploy-triggers: 'false'
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           cloudflare-account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       - name: Record the deployed commit

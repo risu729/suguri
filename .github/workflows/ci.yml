@@ -1,5 +1,5 @@
 name: CI
-"on":
+'on':
   pull_request: {}
   push:
     branches:
@@ -47,6 +47,6 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
-      actions: read # Read this run's jobs for the timeline.
+      actions: read  # Read this run's jobs for the timeline.
     steps:
       - uses: Kesin11/actions-timeline@v3.2.1

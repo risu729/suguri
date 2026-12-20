@@ -1,25 +1,26 @@
 # Personal installation verification — 2026-11-12
 
 This records observed behavior for the existing personal installation. It does
-not authorize additional accounts, grants, infrastructure changes, or experiments.
-Personal channel identifiers, rules, playlist contents, and credentials are kept
-outside this public repository.
+not authorize additional accounts, grants, infrastructure changes, or
+experiments. Personal channel identifiers, rules, playlist contents, and
+credentials are kept outside this public repository.
 
 ## Verified
 
 - The owner-selected YouTube channel is connected through the existing Access
   account, and automatic processing is enabled with the configured limits.
 - Paginated subscription synchronization completed. The real WebSub hub accepted
-  subscription challenges for the active catalog. This proves subscription setup,
-  not receipt of a newly published video notification.
+  subscription challenges for the active catalog. This proves subscription
+  setup, not receipt of a newly published video notification.
 - Owned private destination playlists were created. Manual and rule-based
-  insertions were observed. After initial collection, the saved total matched the
-  owned private destination's count in the YouTube UI; all displayed entries had
-  distinct video IDs.
-- Scheduled processing and explicitly invoked normal application processing advanced
-  initial uploads reconciliation across the active catalog. Available uploads playlists
-  completed the configured historical window; unavailable playlists are isolated per
-  channel and remain visible for later retry rather than blocking the catalog.
+  insertions were observed. After initial collection, the saved total matched
+  the owned private destination's count in the YouTube UI; all displayed entries
+  had distinct video IDs.
+- Scheduled processing and explicitly invoked normal application processing
+  advanced initial uploads reconciliation across the active catalog. Available
+  uploads playlists completed the configured historical window; unavailable
+  playlists are isolated per channel and remain visible for later retry rather
+  than blocking the catalog.
 - Two real unpublished premieres that previously failed metadata parsing now
   appear as deferred, with no metadata error, after the missing-duration fix.
   Their later publication and processing remain unobserved.
