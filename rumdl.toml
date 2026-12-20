@@ -1,7 +1,0 @@
-[global]
-exclude = ["node_modules", ".cloudflare", "docs/research/archive"]
-
-[MD013]
-line_length = 88
-code_blocks = false
-reflow = true
