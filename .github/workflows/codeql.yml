@@ -9,7 +9,9 @@ name: CodeQL
   workflow_dispatch: {}
   workflow_call: {}
 concurrency:
-  group: codeql-${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  group: >-
+    codeql-${{ github.workflow }}-${{ github.event.pull_request.number ||
+    github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions: {}
 cache-mode: none

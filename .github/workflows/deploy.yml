@@ -13,7 +13,8 @@ jobs:
     if: ${{ github.ref == 'refs/heads/main' }}
     permissions:
       contents: read
-      security-events: write  # Allow the called CodeQL workflow to publish results.
+      # Allow the called CodeQL workflow to publish results.
+      security-events: write
     uses: $/.github/workflows/codeql.yml
   deploy:
     name: Deploy Worker
@@ -36,8 +37,10 @@ jobs:
       - name: Require the provisioned catalog database
         run: |-
           if [[ ! "${SUGURI_CATALOG_DATABASE_ID}" =~ \
-            ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]; then
-            echo '::error::Set the production SUGURI_CATALOG_DATABASE_ID variable after' \
+            ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]; \
+              then
+            echo '::error::Set the production' \
+              'SUGURI_CATALOG_DATABASE_ID variable after' \
               'provisioning and migrating the catalog database.'
             exit 1
           fi
@@ -62,9 +65,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |-
-          current_sha="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')"
+          current_sha="$(gh api \
+            "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')"
           if [[ "${current_sha}" != "${GITHUB_SHA}" ]]; then
-            echo '::error::Main changed after this deployment was dispatched. Dispatch a new run' \
+            echo '::error::Main changed after this' \
+              'deployment was dispatched. Dispatch a new run' \
               'from current main.'
             exit 1
           fi
@@ -83,8 +88,11 @@ jobs:
           {
             printf '### Worker deployment\n\n'
             printf 'Commit: %s\n\n' "${GITHUB_SHA}"
-            printf 'Run: %s/%s/actions/runs/%s\n\n' "${GITHUB_SERVER_URL}" "${GITHUB_REPOSITORY}" \
+            printf 'Run: %s/%s/actions/runs/%s\n\n' "${GITHUB_SERVER_URL}" \
+              "${GITHUB_REPOSITORY}" \
               "${GITHUB_RUN_ID}"
-            echo 'The shared action verified the uploaded Worker version at 100% traffic. Google' \
-              'authorization, WebSub delivery and playlist writes require separate verification.'
+            echo 'The shared action verified the uploaded' \
+              'Worker version at 100% traffic. Google' \
+              'authorization, WebSub delivery and playlist' \
+                'writes require separate verification.'
           } >> "${GITHUB_STEP_SUMMARY}"
