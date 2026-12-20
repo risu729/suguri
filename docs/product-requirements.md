@@ -1,9 +1,10 @@
 # Product requirements
 
-Accepted direction: 2026-11-11. This document describes generalized capabilities,
-not an account's personal selection rules. Runtime rules, categories, channel
-preferences, series, and playlist mappings belong to each user's database data.
-The implementation status is tracked in [the backlog](backlog.md).
+Accepted direction: 2026-11-11. This document describes generalized
+capabilities, not an account's personal selection rules. Runtime rules,
+categories, channel preferences, series, and playlist mappings belong to each
+user's database data. The implementation status is tracked in
+[the backlog](backlog.md).
 
 ## Selection and correction
 
@@ -30,8 +31,8 @@ The implementation status is tracked in [the backlog](backlog.md).
   decision reason. It supports assigning/moving, excluding, retrying, and
   releasing a manual override back to rules. Manual choices are sticky.
 - Rule changes automatically reevaluate recent non-manual candidates. Support
-  configurable backfill from 1 through 30 days, with convenient 7/30-day choices.
-  Do not scan unlimited history or overwrite manual corrections.
+  configurable backfill from 1 through 30 days, with convenient 7/30-day
+  choices. Do not scan unlimited history or overwrite manual corrections.
 
 ## Playback and series
 
@@ -68,8 +69,8 @@ MCP can return its connection URL, not consent on the user's behalf.
 
 This follows
 [Kogane ADR 0081](https://github.com/risu729/kogane/blob/main/docs/adr/0081-ui-parity-through-mcp.md)
-for parity and shared services. Suguri's user isolation is deliberately narrower than
-Kogane's single-store operator authority.
+for parity and shared services. Suguri's user isolation is deliberately narrower
+than Kogane's single-store operator authority.
 
 ## Delivery and resilience
 
@@ -94,12 +95,13 @@ necessary if Workflows is introduced later.
 
 ## Optional AI classification target
 
-Support interchangeable providers as a future capability: Cloudflare Workers AI, OpenAI,
-and Anthropic/Claude. Rules should run first; AI should handle explicitly opted-in
-ambiguous candidates, with metadata treated as untrusted input. A model may suggest an
-existing category or review/exclude decision, never arbitrary URLs, API actions,
-playlist IDs, or user IDs. Validate its response and preserve manual decisions.
-Low-confidence or invalid responses remain in the Inbox.
+Support interchangeable providers as a future capability: Cloudflare Workers AI,
+OpenAI, and Anthropic/Claude. Rules should run first; AI should handle
+explicitly opted-in ambiguous candidates, with metadata treated as untrusted
+input. A model may suggest an existing category or review/exclude decision,
+never arbitrary URLs, API actions, playlist IDs, or user IDs. Validate its
+response and preserve manual decisions. Low-confidence or invalid responses
+remain in the Inbox.
 
 Provider choice, model, cost cap, and data-sharing consent are user settings;
 credentials are kept in encrypted storage or deployment secrets, never public
