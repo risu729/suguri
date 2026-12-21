@@ -11,8 +11,13 @@ Inspected on 2026-11-11:
 Reuse shared mise/hk lint conventions and Renovate configuration. Use Fumi's
 single-Worker native cf/Vite layout and current coupled Workers test packages.
 Use Pateat's aube frozen-install security settings with Bun as lockfile writer.
-The cf CLI and Vite plugin are beta dependencies; keep exact versions and update
-the build/runtime group together. A monorepo is unnecessary for this scaffold.
+Keep exact versions of the cf CLI and Vite plugin and update the build/runtime
+group together. A monorepo is unnecessary for this scaffold.
+
+Both started as beta dependencies. On 2026-12-21 at 00:20 UTC the Renovate
+rules that followed the Vite plugin's `beta` dist-tag were removed: stable
+`@cloudflare/vite-plugin` 2.x is released, and cf 1.x refuses to build with the
+2.0.0 beta (it requires `^2.0.0`).
 
 The compatibility date is literal in `cloudflare.config.ts` so the shared
 Renovate manager can discover it. Local types are generated, not hand-written.
