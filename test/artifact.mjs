@@ -1,8 +1,13 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { Miniflare } from "miniflare";
 
-const output = ".cloudflare/output/v0/workers/default";
+// cf writes the Build Output under one version directory (v0 from older cf, v1
+// from cf 1.x). Like cf, require exactly one, so a stale tree is not tested.
+const root = ".cloudflare/output";
+const versions = (await readdir(root)).filter((name) => /^v\d+$/.test(name));
+assert.equal(versions.length, 1, `Expected one Build Output version in ${root}: ${versions}`);
+const output = `${root}/${versions[0]}/workers/default`;
 const config = JSON.parse(await readFile(`${output}/worker.config.json`, "utf8"));
 config.manifest = {
   mainModule: "index.js",
