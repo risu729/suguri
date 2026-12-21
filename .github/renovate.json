@@ -3,8 +3,8 @@
   "extends": ["github>risu729/renovate-config#3.26.2"],
   "packageRules": [
     {
-      "description": "Keep the cf build and Workers test runtimes together, including prereleases.",
-      "matchPackageNames": ["cf", "miniflare", "@cloudflare/**"],
+      "description": "Keep the cf build, the Workers test runtimes and the deploy action that reads cf's Build Output together, including prereleases.",
+      "matchPackageNames": ["cf", "miniflare", "@cloudflare/**", "risu729/wrangler-deploy-action"],
       "groupName": "cloudflare workers",
       "ignoreUnstable": false
     },
