@@ -19,6 +19,11 @@ rules that followed the Vite plugin's `beta` dist-tag were removed: stable
 `@cloudflare/vite-plugin` 2.x is released, and cf 1.x refuses to build with the
 2.0.0 beta (it requires `^2.0.0`).
 
+The shared deploy action `risu729/wrangler-deploy-action` reads the same Build
+Output: v3 reads only `.cloudflare/output/v0` and v4 only `v1`, which cf 1.x
+writes. Since 2026-12-21 at 00:40 UTC the action is in the same Renovate group,
+so a cf major change and the action that reads its output land in one PR.
+
 The compatibility date is literal in `cloudflare.config.ts` so the shared
 Renovate manager can discover it. Local types are generated, not hand-written.
 The original scaffold enabled logs and sampled traces. The application disables
