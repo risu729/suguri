@@ -1,8 +1,15 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { Miniflare } from "miniflare";
 
-const output = ".cloudflare/output/v0/workers/default";
+// cf writes the Build Output under a version directory (v0 before cf 1.0.0-rc.0, v1
+// since). Read the newest one present, so a stale older directory is ignored.
+const root = ".cloudflare/output";
+const [version] = (await readdir(root))
+  .filter((name) => /^v\d+$/.test(name))
+  .toSorted((a, b) => Number(b.slice(1)) - Number(a.slice(1)));
+assert.ok(version, `No Build Output version directory in ${root}.`);
+const output = `${root}/${version}/workers/default`;
 const config = JSON.parse(await readFile(`${output}/worker.config.json`, "utf8"));
 config.manifest = {
   mainModule: "index.js",
