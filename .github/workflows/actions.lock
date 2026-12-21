@@ -7,14 +7,14 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'jdx/mise-action@v5.6.2'
         - 'kesin11/actions-timeline@v4.0.0'
-        - 'risu729/wrangler-deploy-action@v3.2.0'
+        - 'risu729/wrangler-deploy-action@v4.2.0'
     '.github/workflows/codeql.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/codeql-action@v4.39.7'
     '.github/workflows/deploy.yml':
         - 'actions/checkout@v7.0.1'
         - 'jdx/mise-action@v5.6.2'
-        - 'risu729/wrangler-deploy-action@v3.2.0'
+        - 'risu729/wrangler-deploy-action@v4.2.0'
     '.github/workflows/mise-audit.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/codeql-action@v4.39.7'
@@ -46,8 +46,8 @@ dependencies:
         commit: 'sha1-85ee006f36b7ec9156410cff3430f4bac4a12c08'
         owner_id: 79110363
         repo_id: 1278627399
-    'risu729/wrangler-deploy-action@v3.2.0':
-        ref: 'v3.2.0'
-        commit: 'sha1-34db835bd1adce655ab75e7b9ce9b2a73b19bfc9'
+    'risu729/wrangler-deploy-action@v4.2.0':
+        ref: 'v4.2.0'
+        commit: 'sha1-c7fc8adbdc5246493dbdecf1983dc88de9aefeae'
         owner_id: 79110363
         repo_id: 1305080600
