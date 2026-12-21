@@ -3,10 +3,11 @@
   "extends": ["github>risu729/renovate-config#3.26.2"],
   "packageRules": [
     {
-      "description": "Keep the cf build, the Workers test runtimes and the deploy action that reads cf's Build Output together, including prereleases.",
+      "description": "Keep the cf build, the Workers test runtimes and the deploy action that reads cf's Build Output together, including prereleases and major updates.",
       "matchPackageNames": ["cf", "miniflare", "@cloudflare/**", "risu729/wrangler-deploy-action"],
       "groupName": "cloudflare workers",
-      "ignoreUnstable": false
+      "ignoreUnstable": false,
+      "separateMajorMinor": false
     },
     {
       "description": "Review TypeScript and the shared compiler configuration together.",
