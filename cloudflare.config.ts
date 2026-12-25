@@ -14,7 +14,9 @@ export default defineConfig({
     // Set explicitly: for an unset value cf sends no preview setting at deploy
     // (getSubdomainValues) and leaves it to the API.
     previewUrls: false,
-    domains: ["suguri.takuk.me"],
+    // Set explicitly: with no route or domain, cf resolves an unset value to true.
+    // The suguri.takuk.me hostname is managed in infra, not here.
+    workersDev: false,
     env: {
       DB: bindings.d1({ name: "suguri-catalog", ...(catalogId ? { id: catalogId } : {}) }),
       APP_ORIGIN: bindings.secret(),

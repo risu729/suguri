@@ -17,8 +17,10 @@ bounded acceptance test are complete. The personal installation uses
    Inspect native cf's plan
    and resource IDs before accepting provisioning. A build alone does not apply
    database migrations or prove a binding works.
-3. Configure the Worker custom domain, its five-minute Cron trigger, and the
-   resource plan/cost. `workersDev` and preview URLs remain disabled.
+3. Configure the five-minute Cron trigger and the resource plan/cost.
+   `workersDev` and preview URLs remain disabled. The `suguri.takuk.me`
+   hostname is managed in the private infra repository, not in
+   `cloudflare.config.ts`.
 4. Protect the administration, `/api/*`, `/auth/*`, and `/mcp` with Cloudflare
    Access. The hub must reach `/websub/*` without an Access browser challenge;
    those callbacks have their own capability and HMAC validation. Never bypass
@@ -56,7 +58,7 @@ the protected `production` environment's `CLOUDFLARE_API_TOKEN`,
 `SUGURI_CATALOG_DATABASE_ID` variables. The deployment
 token must be account-owned and restricted to this Worker's script tag with
 Individual Workers Editor. Database provisioning/migrations and
-custom-domain/Cron updates use the separately authorized bootstrap procedure;
+Cron updates use the separately authorized bootstrap procedure;
 the deploy action has `deploy-triggers: false`. Local `mise run ci` and its
 upload dry run do not deploy.
 
