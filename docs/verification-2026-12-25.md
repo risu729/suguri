@@ -77,3 +77,65 @@ By 05:26 UTC (14:26 JST), on the new version:
   evidence above comes from the Cloudflare API and the database.
 - The gaps listed in the [2026-11-12 record](verification-2026-11-12.md) and
   [roadmap](roadmap.md) phase 2.
+
+## Second deployment: main `85c8c47`
+
+The owner approved deploying main at the
+[merge commit of #226](https://github.com/risu729/suguri/commit/41daa828e2059b57b6a2ccd67ca281b8c6a7cc3b)
+on 2026-12-25 at 07:05 UTC (16:05 JST). It does not authorize other production changes.
+
+### What it carried
+
+Between `bf8daf3` and `85c8c47`:
+
+- [#226](https://github.com/risu729/suguri/pull/226): `cloudflare.config.ts`
+  no longer declares `domains`, because the `suguri.takuk.me` hostname is
+  managed in the infra repository, and sets `workersDev: false`.
+- [#224](https://github.com/risu729/suguri/pull/224): every deploy sets the
+  Worker secrets from the GitHub `production` environment. This was its first
+  production run.
+- [#225](https://github.com/risu729/suguri/pull/225): vite 8.4.6.
+- [#227](https://github.com/risu729/suguri/pull/227): repo-checks update, which
+  merged after the approval. It changes only `.github/workflows/actions.lock`,
+  `.github/workflows/mise-audit.yml` and `hk.pkl`, not the Worker build.
+- [#223](https://github.com/risu729/suguri/pull/223): the record above.
+
+Nothing changed under `src/` or `migrations/`.
+
+### Before
+
+Read from the Cloudflare API at about 07:00 UTC (16:00 JST):
+
+- Worker version `c98bf038-aaa0-41b9-bd97-f2e2c7a4a29d` at 100% traffic.
+- Custom Domain `suguri.takuk.me` on the `production` environment, ID
+  `f06ac7706812155a42a232717ef26be1fadee473`.
+- workers.dev and Preview URLs disabled.
+
+### Deployment
+
+| Change | Validation | Deployment |
+| --- | --- | --- |
+| main [`85c8c47`](https://github.com/risu729/suguri/commit/85c8c4739ef6ad77fb5d0fdf645a09859e9c54b2) | Repository checks, CodeQL and the action's dry run inside the Deploy run | [51744475815](https://github.com/risu729/suguri/actions/runs/51744475815) |
+
+The run was dispatched at 07:05 UTC (16:05 JST) and finished successfully at
+07:07 UTC. The action uploaded Worker version
+`93eb3ff9-6718-4694-824d-4e05feeb4cac` (version 20) and created a deployment at
+07:07:33 UTC that puts it at 100% traffic. Triggers were not redeployed.
+
+Read back from the Cloudflare API afterwards:
+
+- The deployments API lists `93eb3ff9-6718-4694-824d-4e05feeb4cac` at 100%.
+- The version keeps the `DB` D1 binding and the seven secrets.
+- The Custom Domain `suguri.takuk.me` is still attached to `suguri` on
+  `production` with the same ID.
+- workers.dev and Preview URLs are still disabled, and the Cron trigger is
+  still `*/5 * * * *`.
+
+### Observed after deployment
+
+- Zone analytics show 15 requests to `suguri.takuk.me` at 07:10 UTC, all with
+  edge status 200 (WebSub callbacks).
+- A scheduled run advanced `settings.last_run_at` to 07:10:43 UTC.
+
+This session could not open `suguri.takuk.me` directly, so the hostname
+evidence comes from zone analytics rather than a direct request.
