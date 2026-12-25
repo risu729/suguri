@@ -50,8 +50,9 @@ authorization server for MCP clients.
 
 The manually dispatched Deploy workflow accepts only current `main`, runs CodeQL
 and the full CI checks, then deploys the checked Worker at 100% traffic. It uses
-the protected `production` environment's `CLOUDFLARE_API_TOKEN` secret and
-`CLOUDFLARE_ACCOUNT_ID` / `SUGURI_CATALOG_DATABASE_ID` variables. The deployment
+the protected `production` environment's `CLOUDFLARE_API_TOKEN` and
+`GOOGLE_CLIENT_SECRET` secrets and `CLOUDFLARE_ACCOUNT_ID` /
+`SUGURI_CATALOG_DATABASE_ID` variables. The deployment
 token must be account-owned and restricted to this Worker's script tag with
 Individual Workers Editor. Database provisioning/migrations and
 custom-domain/Cron updates use the separately authorized bootstrap procedure;
@@ -62,6 +63,34 @@ The initial release may omit both Google client secrets until a dedicated client
 is ready. Google connection then returns `not_configured`, and processing
 remains paused with no connected accounts. Never install fake Google credentials
 merely to make a deployment check pass.
+
+### Changing a Worker secret
+
+The GitHub `production` environment is the source of `GOOGLE_CLIENT_SECRET`, as
+in the
+[handbook](https://github.com/risu729/handbook/blob/main/development/worker-settings.md)
+(owner, 2026-12-25 03:16 UTC). Every deploy overwrites the Worker's value with
+the one set there. While the environment does not have it, the Worker keeps its
+value: nothing was copied when this started, because Cloudflare never shows a
+stored secret again (owner, 2026-12-25 05:25 UTC).
+
+- **Change:** run
+  `gh secret set GOOGLE_CLIENT_SECRET --repo risu729/suguri --env production`,
+  then dispatch the Deploy workflow. `GOOGLE_CLIENT_ID` must be the same
+  client's.
+- **Remove:** delete it in GitHub first, then on the Worker with the Cloudflare
+  API. Leaving it out of a deploy never deletes it.
+- **Never use the Cloudflare dashboard.** An edit there marks the Worker as
+  deployed from the dashboard, and `cf` can refuse the next deploy in CI.
+
+A deploy never sends the other settings above:
+
+- `ENCRYPTION_KEY`: a different value makes every stored Google token
+  unreadable. The environment's `SUGURI_ENCRYPTION_KEY` is only the recovery
+  copy, and nobody has verified that it equals the Worker's value.
+- `APP_ORIGIN`, `ACCESS_ISSUER`, `ACCESS_AUDIENCE`, `MCP_USERS` and
+  `GOOGLE_CLIENT_ID` are not secret. The handbook makes GitHub Actions variables
+  their source; that move is not done yet.
 
 ## Google setup and user action
 
