@@ -19,7 +19,7 @@ bounded acceptance test are complete. The personal installation uses
    database migrations or prove a binding works.
 3. Configure the five-minute Cron trigger and the resource plan/cost.
    `workersDev` and preview URLs remain disabled. The `suguri.takuk.me`
-   hostname is managed in [infra](https://github.com/risu729/infra), not in
+   hostname is managed in the private infra repository, not in
    `cloudflare.config.ts`.
 4. Protect the administration, `/api/*`, `/auth/*`, and `/mcp` with Cloudflare
    Access. The hub must reach `/websub/*` without an Access browser challenge;
