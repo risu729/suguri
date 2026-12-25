@@ -23,8 +23,9 @@ bounded acceptance test are complete. The personal installation uses
    Access. The hub must reach `/websub/*` without an Access browser challenge;
    those callbacks have their own capability and HMAC validation. Never bypass
    Access for the API or OAuth routes to make callback delivery work.
-5. Store the settings below as Worker secrets. Do not paste them into issues,
-   command output, chat, committed config, or screenshots.
+5. Store the settings below as Worker secrets, from GitHub where
+   [Changing a Worker secret](#changing-a-worker-secret) says so. Do not paste
+   them into issues, command output, chat, committed config, or screenshots.
 6. Review edge/proxy/Access request logging: OAuth codes and WebSub capability
    tokens appear in URLs. Worker automatic request observability is disabled.
    The application uses a redacted D1 operation ledger.
@@ -50,8 +51,9 @@ authorization server for MCP clients.
 
 The manually dispatched Deploy workflow accepts only current `main`, runs CodeQL
 and the full CI checks, then deploys the checked Worker at 100% traffic. It uses
-the protected `production` environment's `CLOUDFLARE_API_TOKEN` secret and
-`CLOUDFLARE_ACCOUNT_ID` / `SUGURI_CATALOG_DATABASE_ID` variables. The deployment
+the protected `production` environment's `CLOUDFLARE_API_TOKEN`,
+`GOOGLE_CLIENT_SECRET` and `MCP_USERS` secrets and `CLOUDFLARE_ACCOUNT_ID` /
+`SUGURI_CATALOG_DATABASE_ID` variables. The deployment
 token must be account-owned and restricted to this Worker's script tag with
 Individual Workers Editor. Database provisioning/migrations and
 custom-domain/Cron updates use the separately authorized bootstrap procedure;
@@ -62,6 +64,34 @@ The initial release may omit both Google client secrets until a dedicated client
 is ready. Google connection then returns `not_configured`, and processing
 remains paused with no connected accounts. Never install fake Google credentials
 merely to make a deployment check pass.
+
+### Changing a Worker secret
+
+The GitHub `production` environment is the source of `GOOGLE_CLIENT_SECRET` and
+`MCP_USERS`, as in the
+[handbook](https://github.com/risu729/handbook/blob/main/development/worker-settings.md)
+(owner, 2026-12-25 03:16 UTC). Every deploy overwrites the Worker's value with
+the one set there. While the environment lacks one, the Worker keeps its value:
+nothing was copied when this started, because Cloudflare never shows a stored
+secret again (owner, 2026-12-25 05:25 UTC). `MCP_USERS` is not a credential, but
+it names a person's Access subject, so it is not a variable.
+
+- **Change:** run `gh secret set <NAME> --repo risu729/suguri --env production`,
+  then dispatch the Deploy workflow. `GOOGLE_CLIENT_ID` must be the same
+  client's as the secret.
+- **Remove:** delete it in GitHub first, then on the Worker with the Cloudflare
+  API. Leaving it out of a deploy never deletes it.
+- **Never use the Cloudflare dashboard.** An edit there marks the Worker as
+  deployed from the dashboard, and `cf` can refuse the next deploy in CI.
+
+A deploy never sends the other settings above:
+
+- `ENCRYPTION_KEY`: a different value makes every stored Google token
+  unreadable. The environment's `SUGURI_ENCRYPTION_KEY` is only the recovery
+  copy, and nobody has verified that it equals the Worker's value.
+- `APP_ORIGIN`, `ACCESS_ISSUER`, `ACCESS_AUDIENCE` and `GOOGLE_CLIENT_ID` are
+  not secret. The handbook makes GitHub Actions variables their source; until
+  that move is done, set them with the Cloudflare API.
 
 ## Google setup and user action
 
