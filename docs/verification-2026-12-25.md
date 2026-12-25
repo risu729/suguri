@@ -82,7 +82,8 @@ By 05:26 UTC (14:26 JST), on the new version:
 
 The owner approved deploying main at the
 [merge commit of #226](https://github.com/risu729/suguri/commit/41daa828e2059b57b6a2ccd67ca281b8c6a7cc3b)
-on 2026-12-25 at 07:05 UTC (16:05 JST). It does not authorize other production changes.
+on 2026-12-25 at 07:05 UTC (16:05 JST). It does not authorize other production
+changes.
 
 ### What it carried
 
