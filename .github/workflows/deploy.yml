@@ -73,16 +73,17 @@ jobs:
               'from current main.'
             exit 1
           fi
-      # Every deploy overwrites this Worker secret with the one of the
+      # Every deploy overwrites these Worker secrets with those of the
       # production environment. An unset one is left out, which keeps the
       # Worker's value (docs/activation.md#changing-a-worker-secret).
       - name: Collect the Worker secrets
         id: secrets
         env:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          MCP_USERS: ${{ secrets.MCP_USERS }}
         run: |-
           json="$(jq --null-input --compact-output '$ENV
-            | {GOOGLE_CLIENT_SECRET}
+            | {GOOGLE_CLIENT_SECRET, MCP_USERS}
             | with_entries(select(.value != ""))')"
           if [[ "${json}" == "{}" ]]; then json=""; fi
           echo "json=${json}" >> "${GITHUB_OUTPUT}"
